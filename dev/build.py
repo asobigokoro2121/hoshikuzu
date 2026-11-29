@@ -89,7 +89,8 @@ CSS='''#rsh{font:inherit;font-size:13px;padding:4px 16px;border:2px solid #7a5ab
 rep("{n:'すごくむずかしい',lv:2,","{n:'すごくむずかしい',lv:3,")
 rep("DF[3].ds='ライフ2　ボム1　新型の敵が勢ぞろい","DF[3].ds='ライフ3　ボム1　新型の敵が勢ぞろい")
 exec(open(os.path.join(D,'course0.py')).read())
-rep('</style>',CSS+'</style>')
+rep('</style>',CSS+open(os.path.join(D,'ui2.css')).read()+'</style>')
+rep('family=DotGothic16&display=swap','family=DotGothic16&family=Orbitron:wght@600;700;800&display=swap')
 feat=open(os.path.join(D,'feat2.js')).read()
 i=s.rfind('</script>');s=s[:i]+feat+'\n'+s[i:]
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'..','index.html')
