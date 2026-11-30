@@ -209,7 +209,7 @@ function zkGo(i){if(ZE)return zeGo(i);zkGoB(i)}
 // bosses / mid-bosses: rings and fans of 6+ bullets lose about 1 in 10
 var EBT=0,EBC={};
 function ebThin(){const G={};for(const q of eb){if(q._s)continue;q._s=1;if(q.fx||q.d||q.hm)continue;const s=q._src;
-    if(s=='b'&&q.ty!=11&&q.ty!=14&&q.ty!=15){EBC.b=(EBC.b||0)+1;if(EBC.b%12==0){q.d=1;continue}}
+    if(s=='b'&&q.ty!=11&&q.ty!=14&&q.ty!=15){EBC.b=(EBC.b||0)+1;if(EBC.b%7==0){q.d=1;continue}}
     if(s&&s!='b'&&s!='z'){if(s=='s'||s=='l')continue;EBC[s]=(EBC[s]||0)+1;if(EBC[s]%10==0)q.d=1;continue}
     const k=Math.round(q.x/14)+','+Math.round(q.y/14);(G[k]||(G[k]=[])).push(q)}
   for(const k in G){const g=G[k];if(g.length<6)continue;const o=(EBT++)%10;for(let i=o;i<g.length;i+=10)g[i].d=1}}
