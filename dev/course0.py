@@ -39,7 +39,7 @@ RS("const fin=PRC?PRC.T%7==6||PRC.T==21:stg>=7;muJing(fin?(co>2&&!PRC?'ex'","con
 RS("fin=T%7==6||T==21,","fin=LT(T),")
 RS("lv=(co>2?6:1+Math.min(stg,6)*.6+co*.5)","lv=(co>3?6:1+Math.min(stg,6)*.6+Math.max(0,co-1)*.5)")
 RS("stT>=(co>2?3600:3300)){bsp=1","stT>=(co>3?3600:3300)){bsp=1")
-RS("*1.32*1.07*1.05*.95*(co>2?1.25:1)","*1.32*1.07*1.05*.95*1.05*(co>3?1.25:1)")
+RS("*1.32*1.07*1.05*.95*(co>2?1.25:1)","*1.32*1.07*1.05*.95*1.05*1.03*(co>3?1.25:1)")
 RS("let k='r';if(!bo){","let k=co==0?(stg<4?'Q':'d'):'r';if(!bo){")
 RS("NJ.sort((a,b)=>((a.i/7|0)!=co)-((b.i/7|0)!=co)||a.i-b.i)","NJ.sort((a,b)=>(THC(a.i)!=co)-(THC(b.i)!=co)||a.i-b.i)")
 RS("{const j=nebJob(co*7);nebRows(j,TWY)}for(let i=0;i<TH.length;i++)if(i!=co*7)","{const j=nebJob(TT(co));nebRows(j,TWY)}for(let i=0;i<TH.length;i++)if(i!=TT(co))")
