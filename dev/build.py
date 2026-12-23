@@ -109,6 +109,6 @@ i=s.rfind('</script>');s=s[:i]+feat+'\n'+open(os.path.join(D,'gfx3.js')).read()+
 # ---- graphics v4: per-stage scenery ----
 rep("if(thA!=thB&&k<1){nebDraw(thA,1-k);feat(thA,1-k)}","if(thA!=thB&&k<1)bgScene(thA,1-k);")
 rep("nebDraw(thB,kb);bgLight(kb);feat(thB,kb);","bgLight(kb);bgScene(thB,kb);")
-i=s.rfind('</script>');s=s[:i]+open(os.path.join(D,'bgl.js')).read()+'\n'+open(os.path.join(D,'gfx4.js')).read()+'\n'+s[i:]
+i=s.rfind('</script>');s=s[:i]+open(os.path.join(D,'bgl.js')).read()+'\n'+open(os.path.join(D,'gfx4.js')).read()+'\n'+open(os.path.join(D,'gfx5.js')).read()+'\n'+open(os.path.join(D,'gfx6.js')).read()+'\n'+s[i:]
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'..','index.html')
 open(out,'w').write(s);print('built',out,len(s))

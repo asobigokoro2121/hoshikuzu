@@ -1,12 +1,12 @@
 // ===== graphics v4 (screen side): requests the pictures made by BGL, keeps them, and draws each stage's scene =====
-const SRF={},BQ={},BPUT=[];let WK=null,BLL=null,bgSig='';
+const SRF={},BQ={},BPUT=[],SCIN=[];let WK=null,BLL=null,bgSig='';
 const BLH=[0,1,2,3,5,7,8,9,10,11,12,15,16,17,18,19,20,21,23,26],NBS=[0,1,2,3,4,6,8,11,13,14,20,21],DKS={4:'d4',6:'d6',13:'d13',14:'d14',20:'d20',21:'d21',28:'e0'},OPQ=new Set([5,7,9,10,12,15,16,17,18,19]);
 const bgKeys=i=>{const k=[];if(i>=22&&i<=25)k.push('s23');else if(BLH.includes(i))k.push('s'+i);if(NBS.includes(i))k.push('n'+i);if(DKS[i])k.push(DKS[i]);return k};
 function bgWorker(){const src='const BGL='+BGL.toString()+`;const L=BGL(),Q=[];let g=null,k='';
 onmessage=e=>{const m=e.data;for(const j of m){const i=Q.findIndex(q=>q.k==j.k);if(i>=0)Q.splice(i,1)}Q.unshift(...m.filter(j=>j.k!=k));if(!g)step()};
 function step(){if(!g){const j=Q.shift();if(!j){k='';return}k=j.k;g=L.job(j.k,j.a,j.b)}const e=Date.now()+25;let r;do{r=g.next()}while(!r.done&&Date.now()<e);if(r.done){g=null;const v=r.value;postMessage({k,w:v.w,h:v.h,d:v.d.buffer},[v.d.buffer]);k=''}setTimeout(step,0)}`;
   const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'})),w=new Worker(u);
-  w.onmessage=e=>{const m=e.data;BPUT.push({k:m.k,y:0,im:new ImageData(new Uint8ClampedArray(m.d),m.w,m.h)})};
+  w.onmessage=e=>{const m=e.data;if(m.k[0]=='h'){SCIN.push({k:m.k,im:new ImageData(new Uint8ClampedArray(m.d),m.w,m.h)});return}BPUT.push({k:m.k,y:0,im:new ImageData(new Uint8ClampedArray(m.d),m.w,m.h)})};
   w.onerror=()=>{WK=0;const l=Object.keys(BQ);for(const k of l)delete BQ[k];bgSig=''};return w}
 function bgJob(k){const n=TH[+k.slice(1)];return{k,a:n&&n.n&&n.n[0],b:n&&n.n&&n.n[1]}}
 function bgReq(keys){const n=keys.filter(k=>!SRF[k]&&!BQ[k]);if(WK===null){try{WK=bgWorker()}catch(e){WK=0}}
@@ -17,7 +17,7 @@ function bgPut(){const j=BPUT[0];if(!j)return;const w=j.im.width,h=j.im.height;i
     else{SRF[j.k]=c;if(j.k=='s23'){const d=mkC(w/2,h/2),g=d.getContext('2d');g.drawImage(c,0,0,w/2,h/2);g.globalCompositeOperation='source-in';g.fillStyle='#04100c';g.fillRect(0,0,w,h);c.sh=d}}
     const L=Object.keys(SRF).filter(k=>k[0]!='n');if(L.length>7){const nd=new Set(bgWant());const v=L.filter(k=>!nd.has(k)).sort((a,b)=>SRF[a].us-SRF[b].us)[0];if(v)delete SRF[v]}}}
 function bgWant(){const n=thB>=22?(thB<28?thB+1:thB):thB%7<6&&thB<21?thB+1:thB;const q=st=='title'?Math.min(28,TB(co)+(co>3?0:(ss||0))):n;return[...new Set([...bgKeys(thB),...bgKeys(thA),...bgKeys(q)])]}
-{const n0=nebRows;nebRows=function(j){if(!j.gen)return n0(j);const e=performance.now()+(st=='play'?2:8);let r;do{r=j.gen.next()}while(!r.done&&performance.now()<e);if(!r.done)return 0;const v=r.value;BPUT.push({k:j.k,y:0,im:new ImageData(v.d,v.w,v.h)});return 1};
+{const n0=nebRows;nebRows=function(j){if(!j.gen)return n0(j);const e=performance.now()+(st=='play'?2:8);let r;do{r=j.gen.next()}while(!r.done&&performance.now()<e);if(!r.done)return 0;const v=r.value;if(j.k[0]=='h'){SCIN.push({k:j.k,im:new ImageData(v.d,v.w,v.h)});return 1}BPUT.push({k:j.k,y:0,im:new ImageData(v.d,v.w,v.h)});return 1};
  const d0=bgDraw;bgDraw=function(){const w=bgWant(),s=w.join();if(s!=bgSig){bgSig=s;bgReq(w)}bgPut();d0()}}
 // the old main-thread nebulae are only needed when no worker can be started
 {const k=NJ.filter(j=>j.fb!=null||j.pl);NJ.length=0;NJ.push(...k)}
