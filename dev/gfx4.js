@@ -17,7 +17,7 @@ function bgPut(){const j=BPUT[0];if(!j)return;const w=j.im.width,h=j.im.height;i
     else{SRF[j.k]=c;if(j.k=='s23'){const d=mkC(w/2,h/2),g=d.getContext('2d');g.drawImage(c,0,0,w/2,h/2);g.globalCompositeOperation='source-in';g.fillStyle='#04100c';g.fillRect(0,0,w,h);c.sh=d}}
     const L=Object.keys(SRF).filter(k=>k[0]!='n');if(L.length>7){const nd=new Set(bgWant());const v=L.filter(k=>!nd.has(k)).sort((a,b)=>SRF[a].us-SRF[b].us)[0];if(v)delete SRF[v]}}}
 function bgWant(){const n=thB>=22?(thB<28?thB+1:thB):thB%7<6&&thB<21?thB+1:thB;const q=st=='title'?Math.min(28,TB(co)+(co>3?0:(ss||0))):n;return[...new Set([...bgKeys(thB),...bgKeys(thA),...bgKeys(q)])]}
-{const n0=nebRows;nebRows=function(j){if(!j.gen)return n0(j);const e=performance.now()+(st=='play'?2:8);let r;do{r=j.gen.next()}while(!r.done&&performance.now()<e);if(!r.done)return 0;const v=r.value;if(j.k[0]=='h'){SCIN.push({k:j.k,im:new ImageData(v.d,v.w,v.h)});return 1}BPUT.push({k:j.k,y:0,im:new ImageData(v.d,v.w,v.h)});return 1};
+{const n0=nebRows;nebRows=function(j){if(!j.gen)return n0(j);const e=performance.now()+(st=='play'?2:8);let r;do{r=j.gen.next()}while(!r.done&&performance.now()<e);if(!r.done)return 0;const v=r.value;if(j.k[0]=='h'){SCIN.push({k:j.k,im:new ImageData(v.d,v.w,v.h)});return 1}if(j.k[0]=='g'){GNP.push({k:j.k,it:v.it,im:new ImageData(v.d,v.w,v.h)});return 1}BPUT.push({k:j.k,y:0,im:new ImageData(v.d,v.w,v.h)});return 1};
  const d0=bgDraw;bgDraw=function(){const w=bgWant(),s=w.join();if(s!=bgSig){bgSig=s;bgReq(w)}bgPut();d0()}}
 // the old main-thread nebulae are only needed when no worker can be started
 {const k=NJ.filter(j=>j.fb!=null||j.pl);NJ.length=0;NJ.push(...k)}
@@ -83,7 +83,7 @@ function gMood(th,al){cx.save();const ga=cx.globalAlpha=al;const full=(c,op)=>{c
   else{full(gGrd('m25',g=>{g.fillStyle='rgb(176,150,196)';g.fillRect(0,0,96,150)}),'multiply');for(let i=0;i<5;i++)for(const ax of AVX){const y=((i*128+GY)%(H+80))-40;glow(ax,y,34,[255,176,92],.36)}full(gGrd('m25b',g=>{const q=g.createLinearGradient(0,0,96,110);q.addColorStop(0,'rgba(255,130,70,.3)');q.addColorStop(.6,'rgba(200,70,110,.1)');q.addColorStop(1,'rgba(40,20,90,.0)');g.fillStyle=q;g.fillRect(0,0,96,150)}),'lighter')}
   cx.restore()}
 // ---- 宇宙へ: cloud sea from the generator, drifting cumulus with real shadows, and a proper Earth ----
-{const g0=gLayer;gLayer=function(th,al){const c=th==26?srf('s26'):null;if(!c||c.fa<1)g0(th,al);if(c&&al>0){cx.save();cx.globalAlpha=al;srfD(c,1,GY);cx.restore()}
+{const g0=gLayer;gLayer=function(th,al){const c=th==26?srf('s26'):null;if(!c||c.fa<1)g0(th,al);if(c&&al>0){cx.save();cx.globalAlpha=al;srfD(c,1,GY);gnPeaks(al);cx.restore()}
   if(th>=22&&th<=25&&al>0){gMood(th,al);const c=srf('s23');if(c){const k=[.5,.62,.78,.5][th-22];cx.save();cx.globalAlpha=al*.34;const o=GY*1.12;c.sh.fa=c.fa;cx.translate(26,0);srfD(c.sh,1,o+34);cx.translate(-26,0);cx.globalAlpha=al*k*.62;srfD(c,1,o);cx.restore()}}}}
 {const g0=gSpaceD;gSpaceD=function(al){const c=srf('e0');if(!c)return g0(al);cx.save();cx.globalAlpha=al;const pr=thB==28?gProg():.3,g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#01020a');g.addColorStop(.55,'#040a22');g.addColorStop(1,'#0d2250');cx.fillStyle=g;cx.fillRect(-12,-12,W+24,H+24);
   bgStar();for(const q of stars){const tw=.6+.4*Math.sin(t*.06+q.ph);if(q.ly)starP(q,(q.ly==2?1:.75)*tw*(.55+pr*.45));else{cx.fillStyle=rgb(q.c,.5*tw);cx.fillRect(q.x,q.y,q.r,q.r)}}

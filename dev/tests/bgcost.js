@@ -1,0 +1,4 @@
+// cost of bgDraw alone per stage: node bgcost.js [stages] FILE...
+const path=require('path');(async()=>{const {chromium}=require('playwright');const b=await chromium.launch();const S=process.argv[2].split(',').map(Number);
+for(const f of process.argv.slice(3)){const p=await b.newPage({viewport:{width:420,height:760},deviceScaleFactor:2});await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+path.resolve(f));await p.waitForTimeout(6000);
+console.log(path.basename(f),await p.evaluate(async S=>{autoQ=()=>{};hurt=()=>{};loop=()=>{};window.ovLock=0;act();const o=[];for(const i of S){co=THC(i);thA=thB=i;tk=1;fo=[];for(let k=0;k<120;k++){sci=1e9;bgDraw();await new Promise(r=>setTimeout(r,25))}let q=0;for(let k=0;k<30;k++){GY+=1;dist+=1;const a=performance.now();bgDraw();cx.getImageData(0,0,1,1);q+=performance.now()-a}o.push(i+':'+(q/30).toFixed(1))}return o.join(' ')},S));await p.close()}await b.close()})();

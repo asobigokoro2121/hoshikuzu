@@ -1,0 +1,4 @@
+// when each merged enemy picture becomes ready on the title screen: node partready.js FILE course [throttle]
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:420,height:760},deviceScaleFactor:2});await p.route(/^https?:/,r=>r.abort());await p.addInitScript(c=>{localStorage.setItem('hoshikuzu-cu2','4');localStorage.setItem('hoshikuzu-co',c)},process.argv[3]);const k=+process.argv[4]||1;if(k>1){const c=await p.context().newCDPSession(p);await c.send('Emulation.setCPUThrottlingRate',{rate:k})}
+await p.goto('file://'+require('path').resolve(process.argv[2]));const S={};for(let i=0;i<60;i++){await p.waitForTimeout(250);const[t,L,q]=await p.evaluate(()=>[Math.round(performance.now()),Object.keys(BKA),BKL.length+' '+MBQ.L.length+' '+Object.keys(SCS).length+' co'+co]);for(const x of L)S[x]=S[x]||t;if(i==59||i==12)console.log(t,q)}console.log(JSON.stringify(S));await b.close()})();

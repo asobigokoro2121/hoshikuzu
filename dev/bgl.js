@@ -88,7 +88,7 @@ const T={
 19:city({s:83,tw:34,bend:0,ramp:[[14,8,9],[38,24,24],[70,46,42],[110,76,64],[160,118,96]],hi:[220,160,120],glow:[255,110,30],gk:.62,gw:10,lamp:[255,150,70],lava:1}),
 20:pillar({s:91,w:120,kx:1.5,ky:.5,fire:.62}),
 21:pillar({s:71,w:118,kx:1.2,ky:.35,ramp:[[16,8,26],[50,28,62],[104,64,96],[168,120,126]],rim:[255,196,150]}),
-26:cloud({s:47,k:1,lo:.3,hi:.78,peaks:[[78,210,58],[292,560,66],[96,930,62]],ramp:[[56,68,108],[92,106,144],[130,143,178],[168,179,205],[210,217,232]],gap:[[12,30,46],[20,46,54],[38,66,58],[68,86,66]]}),
+26:cloud({s:47,k:1,lo:.3,hi:.78,ramp:[[56,68,108],[92,106,144],[130,143,178],[168,179,205],[210,217,232]],gap:[[12,30,46],[20,46,54],[38,66,58],[68,86,66]]}),
 23:cloud({s:67,k:1,lo:.6,hi:.92,a:.8,ramp:[[92,104,130],[132,144,168],[172,182,202],[206,214,228],[238,242,250]]})
 };
 const HX={},CONES=[[66,190,92],[312,480,104],[40,800,84],[300,1050,96]],SPOTS=[[84,240,44],[300,640,58],[120,980,36],[330,130,24]];
@@ -188,4 +188,4 @@ function* sculpt(p){const S=p.S,P=p.P,n=P.length;let X1=0,Y1=0;for(const q of P)
     const al=cov;px[q]=o3[0]*al+7*(1-al);px[q+1]=o3[1]*al+5*(1-al);px[q+2]=o3[2]*al+16*(1-al);px[q+3]=255*Math.max(al,dk*.92)}if(y%16==0)yield}
   return{w,h,d:px}}
 
-return{has:Object.keys(T).map(Number),job:(k,a,b)=>{if(k[0]=='h')return sculpt(a);const c=k[0],i=+k.slice(1);return c=='s'?tile(i):c=='n'?neb(i,a,b):c=='d'?disc(i):earth()}}}
+return{u:{cl,sm,fr,rng,h2,nf,vor,V},has:Object.keys(T).map(Number),job:(k,a,b)=>{if(k[0]=='h')return sculpt(a);const c=k[0],i=+k.slice(1);return c=='s'?tile(i):c=='n'?neb(i,a,b):c=='d'?disc(i):earth()}}}

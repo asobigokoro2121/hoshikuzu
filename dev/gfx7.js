@@ -196,7 +196,7 @@ fxEB=function(){if(eb.length){cx.beginPath();for(const q of eb){const y=q.ty;if(
   else if(!ebN(q,bp))ebD(q,bp)}};
 // the parts of every common enemy are prepared ahead of time, those of the chosen course first
 const MBQ={co:-1,L:[],d:{}};
-function mbPre(){if(st!='play'&&st!='title'||!SCI)return;if(MBQ.co!=co){MBQ.co=co;const z=[...ZEL].sort((a,b)=>(b[4]==co)-(a[4]==co));MBQ.L=[];for(const e of z)if(!(MBQ.d[e[0]]>=2)&&(e[4]==co||e[4]==1||co>3))MBQ.L.push(e[0])}
+function mbPre(){if(st!='play'&&st!='title'||!SCI)return;if(MBQ.co!=co){MBQ.co=co;const q=e=>(e[4]==co?2:0)+(e[0]=='d'?1.5+(co==0):0),z=[...ZEL].sort((a,b)=>q(b)-q(a));MBQ.L=[];for(const e of z)if(!(MBQ.d[e[0]]>=2)&&(e[4]==co||e[4]==1||co>3))MBQ.L.push(e[0])}
   if(!MBQ.L.length||Object.keys(SCS).length>40)return;const s0=ship,F0=fo,n0=pt.length,m=cx,t0=t;if(!ship)ship={x:W/2,y:H-100};cx=mbPre.g||(mbPre.g=mkC(4,4).getContext('2d'));SCPRE=1;
   try{const D={...EDR,q:serpent,e:pulsar,c:seeker,v:phantom,f:bomber,i:bomblet,n:carrier,o:droneE,l:lancer,r:rock,d:dart,u:ufo,g:gun,m:mine,s:sniper,w:swoop,t:spin,x:crys,y:shard,k:charger,h:shieldD};
     for(let i=0;i<3&&MBQ.L.length;i++){const k=MBQ.L.shift();zeMake(k);const L=fo.slice(0,k=='S'?9:k=='r'?1:2);if(k=='S')for(const c of[0,1,2])L.push({...L[0],car:c});if(k=='D')L.push({...L[0],hp:1,mh:9});if(k=='M')L.push({...L[0],eg:1,et:50},{...L[0],rb:1});if(k=='O'||k=='R')L.push({...L[0],mf:0});for(const f of L)D[k](f);if((MBQ.d[k]=(MBQ.d[k]||0)+1)<2)MBQ.L.push(k)}
