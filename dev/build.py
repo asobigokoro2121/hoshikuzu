@@ -98,7 +98,7 @@ def cut(a,b,new):
 rep("  gimB();\n  const F={...EDR","  gimB();fxAura();\n  const F={...EDR")
 cut("  cx.save();cx.globalCompositeOperation='lighter';const wcol=WCA[wt];","  if(st=='play'){\n    shipD();fx();","  fxShots();fxParts();fxBloom();fxEB();fxTxt();\n")
 cut("      cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(x0-2,y0-2,w+4,11);","  }\n  if(bO&&bO.l>0)","      hpBar(x0,y0,w,p,bs.hpG)}\n")
-rep("function bgDraw(){const m=cx,k=Math.min(PXS,1.2),","function bgDraw(){const m=cx,k=Math.min(PXS,hq()?(thB>=22&&thB<28?1.6:1.5):1.2),")
+rep("function bgDraw(){const m=cx,k=Math.min(PXS,1.2),","function bgDraw(){const m=cx,k=Math.min(PXS,hq()?1.5:1.2),")
 rep("cx.fillStyle=g;cx.fillRect(-12,-12,W+24,H+24);\n  for(const s of stars){","cx.fillStyle=g;cx.fillRect(-12,-12,W+24,H+24);bgStar();\n  for(const s of stars){")
 rep("else cx.fillRect(s.x,s.y,s.r,s.r);","else if(s.ly)starP(s,(s.ly==2?1:.75)*tw);else cx.fillRect(s.x,s.y,s.r,s.r);")
 rep("const kb=thA!=thB?k:1;nebDraw(thB,kb);feat(thB,kb);","const kb=thA!=thB?k:1;nebDraw(thB,kb);bgLight(kb);feat(thB,kb);")

@@ -4613,7 +4613,7 @@ function bg(){
   const vg=cx.createRadialGradient(W/2,H/2,H*.3,W/2,H/2,H*.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,10,.55)');cx.fillStyle=vg;cx.fillRect(-12,-12,W+24,H+24);
   if(fo.some(f=>f.k=='b')){cx.fillStyle=`rgba(140,0,40,${.12+.05*Math.sin(t/10)})`;cx.fillRect(-12,-12,W+24,H+24)}
 }
-function bgDraw(){const m=cx,k=Math.min(PXS,hq()?(thB>=22&&thB<28?1.6:1.5):1.2),w=Math.ceil((W+24)*k),h=Math.ceil((H+24)*k);if(bgc.width!=w||bgc.height!=h){bgc.width=w;bgc.height=h}
+function bgDraw(){const m=cx,k=Math.min(PXS,hq()?1.5:1.2),w=Math.ceil((W+24)*k),h=Math.ceil((H+24)*k);if(bgc.width!=w||bgc.height!=h){bgc.width=w;bgc.height=h}
   bx.setTransform(k,0,0,k,12*k,12*k);cx=bx;try{bg()}finally{cx=m}m.drawImage(bgc,-12,-12,W+24,H+24)}
 function stripes(y,h,off,c1,c2){cx.save();cx.beginPath();cx.rect(0,y,W,h);cx.clip();cx.fillStyle=c1;cx.fillRect(0,y,W,h);cx.fillStyle=c2;for(let x=-40+(off%20);x<W+20;x+=20){cx.beginPath();cx.moveTo(x,y+h);cx.lineTo(x+10,y+h);cx.lineTo(x+10+h,y);cx.lineTo(x+h,y);cx.closePath();cx.fill()}cx.restore()}
 function banner(){
