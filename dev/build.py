@@ -91,7 +91,20 @@ rep("DF[3].ds='ライフ2　ボム1　新型の敵が勢ぞろい","DF[3].ds='�
 exec(open(os.path.join(D,'course0.py')).read())
 rep('</style>',CSS+open(os.path.join(D,'ui2.css')).read()+'</style>')
 rep('family=DotGothic16&display=swap','family=DotGothic16&family=Orbitron:wght@600;700;800&display=swap')
+# ---- graphics v3 (gfx3.js): draw order, sprites, bloom, backgrounds
+def cut(a,b,new):
+    global s
+    assert s.count(a)==1,('cut start',a[:60],s.count(a));i=s.index(a);j=s.index(b,i+len(a));s=s[:i]+new+s[j:]
+rep("  gimB();\n  const F={...EDR","  gimB();fxAura();\n  const F={...EDR")
+cut("  cx.save();cx.globalCompositeOperation='lighter';const wcol=WCA[wt];","  if(st=='play'){\n    shipD();fx();","  fxShots();fxParts();fxBloom();fxEB();fxTxt();\n")
+cut("      cx.fillStyle='rgba(0,0,0,.6)';cx.fillRect(x0-2,y0-2,w+4,11);","  }\n  if(bO&&bO.l>0)","      hpBar(x0,y0,w,p,bs.hpG)}\n")
+rep("function bgDraw(){const m=cx,k=Math.min(PXS,1.2),","function bgDraw(){const m=cx,k=Math.min(PXS,hq()?1.5:1.2),")
+rep("cx.fillStyle=g;cx.fillRect(-12,-12,W+24,H+24);\n  for(const s of stars){","cx.fillStyle=g;cx.fillRect(-12,-12,W+24,H+24);bgStar();\n  for(const s of stars){")
+rep("else cx.fillRect(s.x,s.y,s.r,s.r);","else if(s.ly)starP(s,(s.ly==2?1:.75)*tw);else cx.fillRect(s.x,s.y,s.r,s.r);")
+rep("const kb=thA!=thB?k:1;nebDraw(thB,kb);feat(thB,kb);","const kb=thA!=thB?k:1;nebDraw(thB,kb);bgLight(kb);feat(thB,kb);")
+rep("glow(0,0,9*Math.max(hr,.7),[255,255,255],fcs()?.9:.5);","glow(0,0,9*Math.max(hr,.7),[255,255,255],fcs()?.9:.25);")
+rep("const k=Math.min(PXS,1.2),key=th+':'+ci,c=GCC.get(key);if(c&&c.k==k){GCC.delete(key);GCC.set(key,c);return c}","const k=Math.min(PXS,hq()?1.7:1.2),key=th+':'+ci,c=GCC.get(key);if(c&&c.k==k){GCC.delete(key);GCC.set(key,c);return c}")
 feat=open(os.path.join(D,'feat2.js')).read()
-i=s.rfind('</script>');s=s[:i]+feat+'\n'+s[i:]
+i=s.rfind('</script>');s=s[:i]+feat+'\n'+open(os.path.join(D,'gfx3.js')).read()+'\n'+s[i:]
 out=sys.argv[1] if len(sys.argv)>1 else os.path.join(D,'..','index.html')
 open(out,'w').write(s);print('built',out,len(s))
