@@ -156,9 +156,9 @@ function* sculpt(p){const S=p.S,P=p.P,n=P.length;let X1=0,Y1=0;for(const q of P)
     Hh[o]=z;C[o]=c}if(y%24==0)yield}
   // light it
   const at=(x,y)=>Hh[(y<0?0:y>=h?h-1:y)*w+(x<0?0:x>=w?w-1:x)],Da=(x,y)=>D[(y<0?0:y>=h?h-1:y)*w+(x<0?0:x>=w?w-1:x)],A=p.a,Bc=p.b,rim=p.r||[120,160,255],met=m=='m'?.62:m=='g'?.85:m=='c'?.22:m=='s'?.05:0,gls=m=='i'?60:m=='g'?34:m=='m'?26:m=='o'?22:m=='d'?16:9,spk=m=='i'?.9:m=='g'?.95:m=='m'?.6:m=='o'?.55:m=='d'?.42:m=='c'?.18:.1;
-  const Lx=-.24,Ly=-.7,Lz=.67,hl=Math.hypot(Lx,Ly,Lz+1),hx=Lx/hl,hy=Ly/hl,hz=(Lz+1)/hl,o3=[0,0,0],shp=Math.round(3*S);
-  for(let y=0;y<h;y++){const v=(y+.5)/S-PADU;for(let x=0;x<w;x++){const o=y*w+x,q=o*4,d=D[o],cov=cl(d*S+.5,0,1),dk=cl((d+.85)*S*.8+.5,0,1);
-    const sd=Da(x-Math.round(S*.6),y-shp),sha=!p.ns&&sd>-4.2?.5*sm(-4.2,1.2,sd):0;if(dk<=0){if(sha>0){px[q]=2;px[q+1]=1;px[q+2]=10;px[q+3]=sha*255}continue}
+  const Lx=-.24,Ly=-.7,Lz=.67,hl=Math.hypot(Lx,Ly,Lz+1),hx=Lx/hl,hy=Ly/hl,hz=(Lz+1)/hl,o3=[0,0,0],OLW=p.ol||.85,SHD=p.ol?2.2:3,SHK=p.ol?.42:.5,shp=Math.round(SHD*S);
+  for(let y=0;y<h;y++){const v=(y+.5)/S-PADU;for(let x=0;x<w;x++){const o=y*w+x,q=o*4,d=D[o],cov=cl(d*S+.5,0,1),dk=cl((d+OLW)*S*.8+.5,0,1);
+    const sd=Da(x-Math.round(S*.6),y-shp),sha=!p.ns&&sd>-4.2?SHK*sm(p.ol?-3:-4.2,1.2,sd):0;if(dk<=0){if(sha>0){px[q]=2;px[q+1]=1;px[q+2]=10;px[q+3]=sha*255}continue}
     if(cov<=0){px[q]=7;px[q+1]=5;px[q+2]=16;px[q+3]=Math.max(dk*.92,sha)*255;continue}
     const u=(x+.5)/S-PADU;let nx,ny,z=Hh[o];
     if(p.k==2){const e=F[o],L=Math.hypot(ex[e],ey[e])||1,ar=p.w<0?-1:1,tb=d>inr*.5,f=nz(u,v,.12,s,2)-.5;nx=tb?f*.3:-ey[e]/L*ar;ny=tb?-.12+f*.3:ex[e]/L*ar;const st=tb?1:.92;nx*=st;ny*=st}

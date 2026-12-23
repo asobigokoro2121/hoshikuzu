@@ -1,0 +1,4 @@
+// silhouettes of undiscovered enemies in the encyclopedia: node sil.js FILE OUT.png
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:420,height:760},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.route(/^https?:/,r=>r.abort());await p.addInitScript(()=>localStorage.setItem('hoshikuzu-cu2','4'));
+await p.goto('file://'+require('path').resolve(process.argv[2]));await p.waitForTimeout(4000);await p.evaluate(()=>{zkOpen();ZE=1;ZEK={};zkGo(0)});const F=[];for(const i of[0,4,8,17,28,38,43,45]){await p.evaluate(i=>{ZE=1;ZEK={};zkGo(i)},i);await p.waitForTimeout(700);const f=`/tmp/w/sl_${i}.png`;F.push(f);await p.screenshot({path:f,clip:{x:60,y:120,width:300,height:400}})}await b.close();require('child_process').execSync(`python3 /tmp/w/sheet.py ${process.argv[3]} 8 .45 ${F.join(' ')}`)})();

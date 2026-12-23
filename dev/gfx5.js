@@ -1,17 +1,17 @@
 // ===== graphics v5: bosses and mid-bosses built from sculpted parts (made by BGL.sculpt in the background thread) =====
-const SCP={},SCQ=[],SCS={};let SCT=-1,scPX=0,SCNS=0,SCN=0,SMAT='m',SCR0=[120,160,255],SCHOT=0,SCPRE=0,SCI=0;
+let SCMI=0;const SCP={},SCQ=[],SCS={};let SCT=-1,scPX=0,SCNS=0,SCN=0,SMAT='m',SCR0=[120,160,255],SCHOT=0,SCPRE=0,SCI=0;
 const scCol=c=>typeof c=='string'?(c[0]=='#'?hexC(c.length==4?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:c):(m=>m&&m.length>2&&c[0]=='r'?m.slice(0,3).map(Number):null)(c.match(/[\d.]+/g))):c;
 // find or request the baked picture for a polygon; returns null until it is ready (the old vector drawing is used meanwhile)
 function scGet(P,a,b,k=0,o=null,m=SMAT){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,ar=0;for(let i=0;i<P.length;i++){const q=P[i],n=P[(i+1)%P.length];if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];ar+=q[0]*n[1]-n[0]*q[1]}
-  let key=m+k+(SCHOT?'h':'')+(SCNS?'n':'')+a+b;for(const q of P)key+=','+Math.round((q[0]-x0)*4)+'_'+Math.round((q[1]-y0)*4);const e=SCP[key];scGet.x=x0;scGet.y=y0;
-  if(e){e.T=SCT<0?thB:SCT;if(e.c){e.us=SCI;return e}if(e.rq)return null;if(e.f!=SCI){e.f=SCI;e.n++}if(e.n<(SCPRE?2:3))return null}
+  let key=m+k+(SCHOT?'h':'')+(SCHR?'q':'')+(SCNS?'n':'')+a+b;for(const q of P)key+=','+Math.round((q[0]-x0)*4)+'_'+Math.round((q[1]-y0)*4);const e=SCP[key];scGet.x=x0;scGet.y=y0;
+  if(e){if(e.T!=-9)e.T=SCHR?-9:SCT<0?thB:SCT;if(e.c){e.us=SCI;return e}if(e.rq)return null;if(e.f!=SCI){e.f=SCI;e.n++}if(e.n<(SCPRE?2:3))return null}
   else{SCP[key]={n:1,f:SCI};return null}
   const A=scCol(a),B=scCol(b);e.rq=1;if(!A||!B||x1-x0<1||y1-y0<1||(x1-x0)*(y1-y0)>70000)return null;
-  let s=7;for(let i=0;i<key.length;i++)s=(s*31+key.charCodeAt(i))|0;const id='h'+(++SCN);SCS[id]=e;const S=Math.max(x1-x0,y1-y0)>170?2.6:3;e.S=S;e.w=x1-x0;e.h=y1-y0;
-  SCQ.push({k:id,a:{P:P.map(q=>[Math.round((q[0]-x0)*4)/4,Math.round((q[1]-y0)*4)/4]),a:A,b:B,m,k,s:s&255,S,r:SCR0.slice(),g:SCHOT,ns:SCNS,w:ar,o}});return null}
+  let s=7;for(let i=0;i<key.length;i++)s=(s*31+key.charCodeAt(i))|0;const id='h'+(++SCN);SCS[id]=e;const S=Math.max(x1-x0,y1-y0)>170?2.6:SCHR?4:3;e.S=S;e.w=x1-x0;e.h=y1-y0;
+  SCQ.push({k:id,a:{P:P.map(q=>[Math.round((q[0]-x0)*4)/4,Math.round((q[1]-y0)*4)/4]),a:A,b:B,m,k,s:s&255,S,r:SCR0.slice(),g:SCHOT,ns:SCNS,w:ar,o,ol:SCHR?.5:0}});return null}
 function scDraw(e,x,y,w){const p=7;cx.drawImage(e.c,x-p,y-p,e.c.width/e.S,e.c.height/e.S);
   if(w){if(!e.wh){const c=mkC(e.c.width,e.c.height),g=c.getContext('2d');g.drawImage(e.c,0,0);g.globalCompositeOperation='source-in';g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);e.wh=c}const ga=cx.globalAlpha;cx.globalAlpha=ga*.4;cx.drawImage(e.wh,x-p,y-p,e.c.width/e.S,e.c.height/e.S);cx.globalAlpha=ga}}
-const scP=(P,a,b,k,w,m,o)=>{if(!SCI||SIL)return 0;const e=scGet(P,a,b,k,o,m);if(!e)return 0;scDraw(e,scGet.x,scGet.y,w);return 1};
+const scP=(P,a,b,k,w,m,o)=>{if(!SCI||SIL)return 0;const e=scGet(P,a,b,k,o,m);if(!e){SCMI++;return 0}scDraw(e,scGet.x,scGet.y,w);return 1};
 let SCON=0;
 {const h0=hull;hull=function(P,a,b,e,w,sz){if(SCON&&scP(P,a,b,0,w)){poly(P);return}h0(P,a,b,e,w,sz)};
  const p0=plate;plate=function(P,a,b,e,w,sz,k){if(SCON&&scP(P,a,b,1,w)){poly(P);return}p0(P,a,b,e,w,sz,k)};
@@ -35,7 +35,7 @@ const symS=(P,k=3)=>scSm(sym(P),k);
 function scPump(){SCI++;if(SCQ.length){const l=SCQ.splice(0,SCQ.length).reverse();if(WK===null){try{WK=bgWorker()}catch(e){WK=0}}if(WK)WK.postMessage(l);else{if(!BLL)BLL=BGL();for(const j of l)NJ.unshift({gen:BLL.job(j.k,j.a),k:j.k,i:Math.min(21,thB)})}}
   let bud=st=='play'?60000:400000;while(SCIN.length&&bud>0){const j=SCIN.shift(),e=SCS[j.k];if(!e)continue;delete SCS[j.k];const c=mkC(j.im.width,j.im.height);c.getContext('2d').putImageData(j.im,0,0);e.c=c;scPX+=c.width*c.height;bud-=c.width*c.height}
   // keep only the parts of this stage and the next one when they pile up (about 40 MB)
-  if(SCI%240==0&&(scPX>1e7||Object.keys(SCP).length>2500)){const n=scNext(thB);for(const k in SCP){const e=SCP[k];if(e.T==thB||e.T==thA||e.T==n||e.rq&&!e.c)continue;if(e.c)scPX-=e.c.width*e.c.height;delete SCP[k]}}}
+  if(SCI%240==0&&(scPX>1.4e7||Object.keys(SCP).length>2500)){const n=scNext(thB);for(const k in SCP){const e=SCP[k];if(e.T==-9&&(!e.c||SCI-(e.us||SCI)<2400)||e.T==thB||e.T==thA||e.T==n||e.rq&&!e.c)continue;if(e.c)scPX-=e.c.width*e.c.height;delete SCP[k]}}}
 {const d0=bgDraw;bgDraw=function(){scPump();d0()}}
 // --- materials and rim light for each boss / mid-boss ---
 const MTB={},MTM={};const scMat=(o,i)=>{const v=(o==='b'?MTB:MTM)[i]||'m';SMAT=v[0];SCHOT=v[1]=='h'?1:0};
